@@ -263,7 +263,7 @@ export const DoctorCard = ({
     <Card
       onPress={onPress}
       style={fullWidth ? { width: '100%' } : undefined}
-      accessibilityLabel={`Doctor: ${displayName}, ${displaySpecialty}, rated ${!isHistory && 'rating' in (doctor as Doctor) ? (doctor as Doctor).rating : 0} out of 5`}
+      accessibilityLabel={`Doctor: ${displayName}, ${displaySpecialty}`}
     >
       {!hideSectionLabel && (
         <Text style={styles.sectionLabel}>{t('doctorcard.recent_doctor') || 'Recent Doctor'}</Text>
@@ -281,15 +281,6 @@ export const DoctorCard = ({
       </View>
 
       <View style={styles.footer}>
-        <View style={styles.stat}>
-          <MaterialCommunityIcons name="star" size={16} color="#f5a623" />
-          <Text style={styles.statText}>
-            {!isHistory && 'rating' in (doctor as Doctor)
-              ? (doctor as Doctor).rating.toFixed(1)
-              : '4.5'}
-          </Text>
-        </View>
-        <View style={styles.statDivider} />
         <View style={styles.stat}>
           <MaterialCommunityIcons name="briefcase-outline" size={16} color={Colors.textSecondary} />
           <Text style={styles.statText}>

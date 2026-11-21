@@ -99,7 +99,8 @@ export const EMERGENCY_PROTOCOLS: Record<string, EmergencyProtocol> = {
         { id: '2', instruction: 'Check for normal breathing for no more than 10 seconds.' },
         {
           id: '3',
-          instruction: 'Place two fingers in the center of the chest, just below the nipple line.',
+          instruction:
+            "Place both thumbs side by side on the center of the chest, just below the nipple line, and wrap your hands around the infant's chest. If you cannot wrap your hands around the chest, use the heel of one hand instead.",
         },
         {
           id: '4',
