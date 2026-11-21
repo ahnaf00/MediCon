@@ -5,13 +5,12 @@ import {
   StyleSheet,
   ScrollView,
   TouchableOpacity,
-  Image,
   ActivityIndicator,
   Alert,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
-import { Colors, Spacing, FontFamily, FontSize, BorderRadius, Layout, Shadows } from '@theme';
+import { Colors, Spacing, FontFamily, FontSize, BorderRadius, Shadows } from '@theme';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { prescriptionsService } from '../../../../src/services/api/prescriptionsService';
 import { Prescription } from '../../../../src/types/medical.types';
@@ -125,7 +124,7 @@ export default function DoctorConsultationScreen(): React.JSX.Element {
             setPatientPrescriptions(forPatient);
             setActivePrescription(forPatient[0] ?? null);
           }
-        } catch (err) {
+        } catch {
           // ignore
         } finally {
           if (isMounted) setLoadingPrescription(false);

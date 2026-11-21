@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { View, ScrollView, StyleSheet, ActivityIndicator, Text, Alert } from 'react-native';
+import { View, ScrollView, StyleSheet, ActivityIndicator, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { apiErrorMessage } from '../../utils/errors';
 import { Colors, Spacing, FontFamily, FontSize } from '../../theme';
 import { Input } from '../ui/Input';
 import { Button } from '../ui/Button';
 import { ChangePhone } from './ChangePhone';
-import { authService, User } from '../../services/api/authService';
+import { authService } from '../../services/api/authService';
 import { useAuthStore } from '../../store/authStore';
 
 export function ProfileSettings() {
@@ -83,7 +83,7 @@ export function ProfileSettings() {
             setBio(user.doctorProfile.bio || '');
           }
         }
-      } catch (err) {
+      } catch {
         if (isMounted) setErrorMsg('Failed to load profile data.');
       } finally {
         if (isMounted) setLoadingInitial(false);

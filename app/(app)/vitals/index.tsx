@@ -382,7 +382,7 @@ export default function VitalsScreen(): React.JSX.Element {
         setVitalsPage({ page: first.page, lastPage: first.lastPage });
         setLoadMoreFailed(false);
       }
-    } catch (err) {
+    } catch {
       if (isMountedRef.current)
         setError(createAppError('NETWORK_ERROR', 'Unable to load vitals. Please try again.'));
     }

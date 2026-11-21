@@ -12,7 +12,7 @@ import {
 import { CustomTimePickerModal } from '../../../src/components/medical/CustomTimePickerModal';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { Colors, Spacing, FontFamily, FontSize, Layout, BorderRadius, Shadows } from '@theme';
+import { Colors, Spacing, FontFamily, FontSize, BorderRadius, Shadows } from '@theme';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { toLocalDateString } from '../../../src/utils/localDate';
@@ -164,7 +164,7 @@ export default function ScheduleScreen(): React.JSX.Element {
       setExceptions(newExceptions);
 
       await availabilityService.toggleException(selectedDateItem.fullDateStr, time, type, action);
-    } catch (err) {
+    } catch {
       Alert.alert('Error', 'Failed to update slot');
       loadData(); // revert
     }
@@ -181,7 +181,7 @@ export default function ScheduleScreen(): React.JSX.Element {
       setExceptions(newExceptions);
 
       await availabilityService.toggleException(selectedDateItem.fullDateStr, time, 'added', 'add');
-    } catch (err) {
+    } catch {
       Alert.alert('Error', 'Failed to add custom slot');
       loadData();
     }

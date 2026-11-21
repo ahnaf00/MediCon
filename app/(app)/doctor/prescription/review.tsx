@@ -42,7 +42,7 @@ export default function ReviewPrescriptionScreen(): React.JSX.Element {
   try {
     parsedMedicines = params.medicines ? JSON.parse(params.medicines) : [];
     parsedTests = params.tests ? JSON.parse(params.tests) : [];
-  } catch (e) {
+  } catch {
     // Ignore parse errors on mock data
   }
 

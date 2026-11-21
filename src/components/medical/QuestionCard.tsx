@@ -8,7 +8,7 @@ import {
   Modal,
   TouchableWithoutFeedback,
 } from 'react-native';
-import { Colors, Spacing, BorderRadius, FontFamily, FontSize, Shadows } from '@theme';
+import { Colors, Spacing, BorderRadius, FontFamily, FontSize } from '@theme';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Question } from '../../types/medical.types';
 import { useTranslation } from 'react-i18next';

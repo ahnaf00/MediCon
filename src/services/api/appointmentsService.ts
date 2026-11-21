@@ -1,5 +1,4 @@
 import { axiosClient } from './axiosClient';
-import { doctorsService } from './doctorsService';
 
 export type ConsultationType = 'in-person' | 'video';
 

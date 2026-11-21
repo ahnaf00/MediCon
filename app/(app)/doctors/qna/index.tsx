@@ -5,8 +5,6 @@ import {
   StyleSheet,
   ActivityIndicator,
   TouchableOpacity,
-  Modal,
-  TouchableWithoutFeedback,
   ScrollView,
   Dimensions,
   Alert,
@@ -15,7 +13,7 @@ import { useRouter, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FlashList } from '@shopify/flash-list';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { Colors, Spacing, FontFamily, FontSize, BorderRadius, Shadows } from '@theme';
+import { Colors, Spacing, FontFamily, FontSize, BorderRadius } from '@theme';
 import { useAuthStore } from '../../../../src/store/authStore';
 import { qnaService } from '../../../../src/services/api/qnaService';
 import { QuestionCard } from '../../../../src/components/medical/QuestionCard';

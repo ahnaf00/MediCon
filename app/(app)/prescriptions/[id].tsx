@@ -11,8 +11,6 @@ import {
   Modal,
   Image,
   LayoutAnimation,
-  Platform,
-  UIManager,
 } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
