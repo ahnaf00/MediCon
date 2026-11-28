@@ -21,6 +21,7 @@ import {
   ApiSchedule,
   ExceptionsResponse,
 } from '../../../src/services/api/availabilityService';
+import { CLINIC_UTC_OFFSET_MS, formatClock } from '@utils/dateFormat';
 
 interface DateItem {
   day: string;
@@ -58,7 +59,9 @@ export default function ScheduleScreen(): React.JSX.Element {
 
   const capacity = 4;
   const today = new Date();
-  const currentMinutes = today.getHours() * 60 + today.getMinutes();
+  // Slots are clinic (Dhaka) clock times, so compare them with the clinic clock.
+  const clinicNow = new Date(today.getTime() + CLINIC_UTC_OFFSET_MS);
+  const currentMinutes = clinicNow.getUTCHours() * 60 + clinicNow.getUTCMinutes();
 
   const weekDates: DateItem[] = Array.from({ length: 5 }).map((_, i) => {
     const d = new Date(today);
@@ -317,7 +320,7 @@ export default function ScheduleScreen(): React.JSX.Element {
                         color={isPastSlot ? Colors.textTertiary : Colors.primary}
                       />
                       <Text style={[styles.queueTimeText, isPastSlot && styles.textDisabled]}>
-                        {timeStr}
+                        {formatClock(timeStr)}
                       </Text>
                     </View>
 

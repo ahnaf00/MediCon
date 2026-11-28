@@ -8,6 +8,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import { FontFamily, FontSize } from '../../theme';
 import type { PrescriptionDocumentData } from '../../services/api/prescriptionsService';
 import { routeLabel } from '../../utils/prescriptionFormatters';
+import { formatCalendarDate } from '@utils/dateFormat';
 
 interface PrescriptionDocumentProps {
   doc: PrescriptionDocumentData;
@@ -15,16 +16,6 @@ interface PrescriptionDocumentProps {
 }
 
 const DASH = '—';
-
-/** "2026-09-17" → "Sep 17, 2026" without going through UTC. */
-const formatCalendarDate = (ymd: string): string => {
-  const [y, m, d] = ymd.split('-').map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  });
-};
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 

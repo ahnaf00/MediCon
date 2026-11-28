@@ -7,6 +7,7 @@ import { Card } from '../ui/Card';
 import { Badge } from '../ui/Badge';
 import type { DoctorQueueAppointment } from '../../hooks/useDoctorDashboard';
 import { useTranslation } from 'react-i18next';
+import { formatTime } from '@utils/dateFormat';
 
 // 2. TYPES
 export interface AppointmentQueueCardProps {
@@ -20,12 +21,7 @@ export const AppointmentQueueCard = ({
   onPress,
 }: AppointmentQueueCardProps): React.JSX.Element => {
   const { t } = useTranslation();
-  const date = new Date(appointment.dateTime);
-  const formattedTime = date.toLocaleTimeString('en-US', {
-    hour: 'numeric',
-    minute: '2-digit',
-    hour12: true,
-  });
+  const formattedTime = formatTime(appointment.dateTime);
 
   const isCompleted = appointment.status === 'completed';
   const isInProgress = appointment.status === 'in-progress';

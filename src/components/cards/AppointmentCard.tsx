@@ -6,6 +6,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import type { DashboardAppointment } from '../../hooks/usePatientDashboard';
 import { Card } from '../ui/Card';
 import { useTranslation } from 'react-i18next';
+import { formatTime, formatWeekdayDate } from '@utils/dateFormat';
 
 // 2. TYPES
 export interface AppointmentCardProps {
@@ -43,17 +44,8 @@ export const AppointmentCard = ({
     );
   }
 
-  const date = new Date(appointment.dateTime);
-  const formattedDate = date.toLocaleDateString('en-US', {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-  });
-  const formattedTime = date.toLocaleTimeString('en-US', {
-    hour: 'numeric',
-    minute: '2-digit',
-    hour12: true,
-  });
+  const formattedDate = formatWeekdayDate(appointment.dateTime);
+  const formattedTime = formatTime(appointment.dateTime);
   const isVideo = appointment.format === 'video';
 
   return (

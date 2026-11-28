@@ -23,19 +23,11 @@ import {
   useReactivateUser,
   useSuspendUser,
 } from '../../../../src/services/api/adminService';
+import { formatDateTime } from '@utils/dateFormat';
 
 const REVIEW_LABEL = { pending: 'Waiting for review', verified: 'Approved', rejected: 'Rejected' };
 
-const fullDate = (iso: string | null | undefined) =>
-  iso
-    ? new Date(iso).toLocaleString([], {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-        hour: 'numeric',
-        minute: '2-digit',
-      })
-    : null;
+const fullDate = (iso: string | null | undefined) => (iso ? formatDateTime(iso) : null);
 
 const Row = ({ label, value }: { label: string; value: string | number | null | undefined }) => (
   <View style={styles.infoRow}>

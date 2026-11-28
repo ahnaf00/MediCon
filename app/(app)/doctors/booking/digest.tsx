@@ -29,6 +29,7 @@ import { authService } from '../../../../src/services/api/authService';
 import { fromLocalDateString, toLocalDateString } from '../../../../src/utils/localDate';
 import { DoctorPhoto } from '../../../../src/components/ui/DoctorPhoto';
 import { apiErrorMessage } from '../../../../src/utils/errors';
+import { formatCalendarWeekday, formatCalendarWeekdayDate, formatClock } from '@utils/dateFormat';
 
 const MOBILE_BANKING = ['bKash', 'Rocket', 'Nagad', 'Upay'];
 const MOBILE_BANKING_LOGOS: Record<string, any> = {
@@ -363,12 +364,8 @@ export default function BookingDigestScreen() {
                           { color: Colors.primary, fontFamily: FontFamily.semiBold },
                         ]}
                       >
-                        {selectedDate.toLocaleDateString('en-US', {
-                          weekday: 'short',
-                          month: 'short',
-                          day: 'numeric',
-                        })}{' '}
-                        at {slots.find((s) => s.id === selectedSlot)?.time || '...'}
+                        {formatCalendarWeekdayDate(selectedDate)} at{' '}
+                        {formatClock(slots.find((s) => s.id === selectedSlot)?.time, '...')}
                       </Text>
                     )}
                   </View>
@@ -578,10 +575,7 @@ export default function BookingDigestScreen() {
                     >
                       {datesList.map((d, index) => {
                         const isSelected = toLocalDateString(tempDate) === toLocalDateString(d);
-                        const dayName =
-                          index === 0
-                            ? 'Today'
-                            : d.toLocaleDateString('en-US', { weekday: 'short' });
+                        const dayName = index === 0 ? 'Today' : formatCalendarWeekday(d);
                         const dayNumber = d.getDate();
                         return (
                           <TouchableOpacity
@@ -647,7 +641,7 @@ export default function BookingDigestScreen() {
                               tempSlot === slot.id && styles.slotTextActive,
                             ]}
                           >
-                            {slot.time}
+                            {formatClock(slot.time)}
                           </Text>
                         </TouchableOpacity>
                       ))}

@@ -26,13 +26,12 @@ import { groupLabResults } from '../../../src/utils/labResults';
 import { fromLocalDateString } from '../../../src/utils/localDate';
 import { useTranslation } from 'react-i18next';
 import { apiErrorMessage } from '../../../src/utils/errors';
-
-const DATE_FORMAT: Intl.DateTimeFormatOptions = { month: 'short', day: 'numeric', year: 'numeric' };
+import { formatCalendarDate, formatDate } from '@utils/dateFormat';
 
 /** The printed report date when known, otherwise the upload date. */
 function displayDate(report: MedicalRecord): string {
   const printed = report.reportDate ? fromLocalDateString(report.reportDate) : null;
-  return (printed ?? new Date(report.createdAt)).toLocaleDateString('en-US', DATE_FORMAT);
+  return printed ? formatCalendarDate(printed) : formatDate(report.createdAt);
 }
 
 export default function ReportDetailScreen() {

@@ -29,6 +29,7 @@ import {
   ageFromDateOfBirth,
   splitProfileList,
 } from '../../../../src/services/api/patientsService';
+import { formatCalendarDate } from '@utils/dateFormat';
 
 // 2. TYPES
 interface MedicineEntry {
@@ -733,13 +734,7 @@ export default function WritePrescriptionScreen(): React.JSX.Element {
             >
               <View style={[styles.textInput, { justifyContent: 'center' }]}>
                 <Text style={followUpDate ? styles.inputText : styles.placeholderText}>
-                  {followUpDate
-                    ? followUpDate.toLocaleDateString('en-US', {
-                        month: 'short',
-                        day: 'numeric',
-                        year: 'numeric',
-                      })
-                    : 'No follow-up date'}
+                  {followUpDate ? formatCalendarDate(followUpDate) : 'No follow-up date'}
                 </Text>
               </View>
             </TouchableOpacity>

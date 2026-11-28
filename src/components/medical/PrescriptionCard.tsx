@@ -4,6 +4,7 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Prescription } from '../../types/medical.types';
 import { Colors, Spacing, FontFamily, FontSize, BorderRadius } from '../../theme';
+import { formatDate } from '@utils/dateFormat';
 
 // 2. TYPES
 
@@ -33,12 +34,7 @@ export function PrescriptionCard({
 }: PrescriptionCardProps): React.JSX.Element {
   const isDoctor = prescription.source === 'DOCTOR';
 
-  const issueDate = new Date(prescription.issuedAt);
-  const formattedDate = issueDate.toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  });
+  const formattedDate = formatDate(prescription.issuedAt);
 
   const statusKey = prescription.status ?? 'active';
   const statusCfg = STATUS_CONFIG[statusKey] ?? STATUS_CONFIG.active;

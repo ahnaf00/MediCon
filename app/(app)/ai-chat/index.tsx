@@ -16,6 +16,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { chatService, AiChatSession } from '../../../src/services/ai/chatService';
 import { ErrorState } from '../../../src/components/ui/ErrorState';
+import { formatDate, formatTime } from '@utils/dateFormat';
 
 // 2. COMPONENT
 
@@ -70,16 +71,8 @@ export default function AiChatSessionsScreen() {
   // ─── Session card renderer ──────────────────────────────────────────────────
 
   const renderSessionCard = ({ item }: { item: AiChatSession }) => {
-    const date = new Date(item.createdAt);
-    const dateStr = date.toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
-    });
-    const timeStr = date.toLocaleTimeString('en-US', {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
+    const dateStr = formatDate(item.createdAt);
+    const timeStr = formatTime(item.createdAt);
 
     const preview = item.latestMessage?.content ?? 'No messages yet';
 

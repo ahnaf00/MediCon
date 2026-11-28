@@ -26,7 +26,7 @@ describe('dhakaTime and dhakaDateLabel', () => {
   });
 
   it('labels the Dhaka date, which can differ from the UTC one', () => {
-    expect(dhakaDateLabel('2026-10-25T03:30:00Z')).toBe('Sun 25 Oct');
-    expect(dhakaDateLabel('2026-10-25T19:00:00Z')).toBe('Mon 26 Oct');
+    expect(dhakaDateLabel('2026-10-25T03:30:00Z')).toBe('Sun, 25 Oct');
+    expect(dhakaDateLabel('2026-10-25T19:00:00Z')).toBe('Mon, 26 Oct');
   });
 });

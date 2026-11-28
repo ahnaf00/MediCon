@@ -11,6 +11,7 @@ import { reportReminderResult } from '../../services/notifications/reminderMessa
 import { getMealTiming } from '../../utils/prescriptionFormatters';
 import { toLocalDateString } from '../../utils/localDate';
 import { courseLastDay } from '../../utils/courseDates';
+import { formatCalendarWeekday, formatClock } from '@utils/dateFormat';
 
 export interface ActivePrescriptionViewProps {
   prescription: Prescription;
@@ -43,14 +44,7 @@ const EditSchedulesModal = ({ visible, periods, onClose, onSave }: EditSchedules
   const [saving, setSaving] = useState(false);
   const [pickerTarget, setPickerTarget] = useState<'morning' | 'noon' | 'night' | null>(null);
 
-  const renderTimeValue = (timeStr: string) => {
-    if (!timeStr) return 'Not set';
-    const [h, m] = timeStr.split(':');
-    let hour = parseInt(h, 10);
-    const ampm = hour >= 12 ? 'PM' : 'AM';
-    hour = hour % 12 || 12;
-    return `${hour.toString().padStart(2, '0')}:${m} ${ampm}`;
-  };
+  const renderTimeValue = (timeStr: string) => formatClock(timeStr, 'Not set');
 
   const handleSave = async () => {
     setSaving(true);
@@ -170,15 +164,7 @@ export const ActivePrescriptionView = ({
     return d;
   });
 
-  const format12Hour = (timeStr?: string) => {
-    if (!timeStr) return '';
-    const [hoursStr, minutesStr] = timeStr.split(':');
-    let h = parseInt(hoursStr, 10);
-    const ampm = h >= 12 ? 'PM' : 'AM';
-    h = h % 12;
-    h = h ? h : 12;
-    return `${h.toString().padStart(2, '0')}:${minutesStr} ${ampm}`;
-  };
+  const format12Hour = (timeStr?: string) => formatClock(timeStr);
 
   const getPeriods = (): PeriodGroup[] => {
     const periods: PeriodGroup[] = [
@@ -359,9 +345,7 @@ export const ActivePrescriptionView = ({
           {dates.map((date, index) => {
             const isSelected = toLocalDateString(selectedDate) === toLocalDateString(date);
             const isToday = index === 0;
-            const dayName = isToday
-              ? 'Today'
-              : date.toLocaleDateString('en-US', { weekday: 'short' });
+            const dayName = isToday ? 'Today' : formatCalendarWeekday(date);
             const dayNumber = date.getDate();
 
             return (

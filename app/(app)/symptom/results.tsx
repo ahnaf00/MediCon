@@ -19,45 +19,37 @@ import { Doctor } from '../../../src/services/api/doctorsService';
 import { DoctorCard } from '../../../src/components/cards/DoctorCard';
 import { DraggableBottomSheet } from '../../../src/components/ui/DraggableBottomSheet';
 import { EmergencyCard } from '../../../src/components/medical/EmergencyCard';
+import { clinicDay, formatTime, formatWeekdayDate, isSameClinicDay } from '@utils/dateFormat';
 
 type FilterType = 'all' | 'today' | 'week';
 
 const FILTERS: FilterType[] = ['all', 'today', 'week'];
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
-/** Same calendar day in the device's local time (no toISOString — that's UTC). */
-const isSameLocalDay = (a: Date, b: Date) =>
-  a.getFullYear() === b.getFullYear() &&
-  a.getMonth() === b.getMonth() &&
-  a.getDate() === b.getDate();
-
 const matchesFilter = (doctor: Doctor, filter: FilterType, now: Date) => {
   if (filter === 'all') return true;
   if (!doctor.nextAvailableAt) return false;
   const next = new Date(doctor.nextAvailableAt);
-  if (filter === 'today') return isSameLocalDay(next, now);
+  if (filter === 'today') return isSameClinicDay(next, now);
   return next.getTime() - now.getTime() <= WEEK_MS;
 };
 
-const formatNextAvailable = (iso: string, t: TFunction, locale: string) => {
-  const next = new Date(iso);
+/** "Today, 7:00 PM", "Tomorrow, 7:00 PM" or "Mon, 30 Nov, 7:00 PM", in clinic time. */
+const formatNextAvailable = (iso: string, t: TFunction) => {
   const now = new Date();
-  const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-  const time = next.toLocaleTimeString(locale, { hour: 'numeric', minute: '2-digit' });
-
-  if (isSameLocalDay(next, now)) return `${t('results.today') || 'Today'}, ${time}`;
-  if (isSameLocalDay(next, tomorrow)) return `${t('results.tomorrow') || 'Tomorrow'}, ${time}`;
-  const day = next.toLocaleDateString(locale, { weekday: 'short', month: 'short', day: 'numeric' });
-  return `${day}, ${time}`;
+  const time = formatTime(iso);
+  if (clinicDay(iso) === clinicDay(now)) return `${t('results.today') || 'Today'}, ${time}`;
+  if (clinicDay(iso) === clinicDay(now, 1))
+    return `${t('results.tomorrow') || 'Tomorrow'}, ${time}`;
+  return `${formatWeekdayDate(iso)}, ${time}`;
 };
 
 export default function SymptomResultsScreen() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { q } = useLocalSearchParams();
   const query = typeof q === 'string' ? q : '';
-  const locale = i18n.language === 'bn' ? 'bn-BD' : 'en-US';
 
   const { data, isLoading, isError, refetch, isRefetching } = useSymptomSearch(query);
   const [filter, setFilter] = useState<FilterType>('all');
@@ -97,14 +89,14 @@ export default function SymptomResultsScreen() {
           <Text style={styles.nextAvailableText} numberOfLines={2}>
             {item.nextAvailableAt
               ? t('results.next_available', {
-                  time: formatNextAvailable(item.nextAvailableAt, t, locale),
-                }) || `Next available: ${formatNextAvailable(item.nextAvailableAt, t, locale)}`
+                  time: formatNextAvailable(item.nextAvailableAt, t),
+                }) || `Next available: ${formatNextAvailable(item.nextAvailableAt, t)}`
               : t('results.no_slots_soon') || 'No free slots in the next 2 weeks'}
           </Text>
         </View>
       </View>
     ),
-    [router, t, locale],
+    [router, t],
   );
 
   const count = doctors.length;

@@ -18,6 +18,7 @@ import {
   splitProfileList,
 } from '../../../../src/services/api/patientsService';
 import { usePrescriptions } from '../../../../src/services/api/prescriptionsService';
+import { formatDate } from '@utils/dateFormat';
 
 // ─── COMPONENT ───────────────────────────────────────────────────────────────
 export default function PatientDetailScreen() {
@@ -193,11 +194,7 @@ export default function PatientDetailScreen() {
                     {p.diagnosisSummary || 'Prescription'}
                   </Text>
                   <Text style={styles.rxMeta}>
-                    {new Date(p.issuedAt).toLocaleDateString('en-US', {
-                      month: 'short',
-                      day: 'numeric',
-                      year: 'numeric',
-                    })}
+                    {formatDate(p.issuedAt)}
                     {' · '}
                     {p.medicines.length} {p.medicines.length === 1 ? 'medicine' : 'medicines'}
                   </Text>

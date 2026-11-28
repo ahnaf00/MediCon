@@ -23,6 +23,7 @@ import {
 import type { TranscriptDraftSummary } from '../../services/api/callsService';
 import { TranscriptCard } from './TranscriptCard';
 import { startOpensAt, startWindow } from '../../utils/appointmentRules';
+import { formatDate, formatTime, formatWeekdayDate } from '@utils/dateFormat';
 
 // 2. TYPES
 export interface ConsultationPanelProps {
@@ -37,11 +38,8 @@ const NOT_DISCUSSED = 'Not discussed';
 const fromDraft = (value: string | null): string =>
   value && value.trim() !== NOT_DISCUSSED ? value.trim() : '';
 
-const formatWhen = (iso: string | null): string => {
-  if (!iso) return '';
-  const d = new Date(iso);
-  return `${d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}, ${d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`;
-};
+const formatWhen = (iso: string | null): string =>
+  iso ? `${formatWeekdayDate(iso)}, ${formatTime(iso)}` : '';
 
 // 3. COMPONENT
 /**
@@ -230,7 +228,7 @@ export const ConsultationPanel = ({ appointment }: ConsultationPanelProps): Reac
   // The API refuses a start outside this window; say so before the doctor tries (audit F10).
   const startsAt = status === 'scheduled' ? appointment.datetime : null;
   const startState = startsAt ? startWindow(startsAt) : null;
-  const clock = (d: Date) => d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  const clock = (d: Date) => formatTime(d);
 
   return (
     <View style={styles.card}>
@@ -427,11 +425,7 @@ export const ConsultationPanel = ({ appointment }: ConsultationPanelProps): Reac
             <Text style={[styles.muted, styles.spaced]}>
               {savedSummary.publishedAt
                 ? t('consultation.shared_on', 'Shared with the patient on {{date}}.', {
-                    date: new Date(savedSummary.publishedAt).toLocaleDateString('en-GB', {
-                      day: 'numeric',
-                      month: 'short',
-                      year: 'numeric',
-                    }),
+                    date: formatDate(savedSummary.publishedAt),
                   })
                 : t('consultation.draft_note', 'Draft: the patient cannot see it yet.')}
             </Text>

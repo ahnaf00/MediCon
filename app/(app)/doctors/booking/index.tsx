@@ -17,6 +17,7 @@ import { doctorsService, Doctor } from '../../../../src/services/api/doctorsServ
 import { useTranslation } from 'react-i18next';
 import { toLocalDateString } from '../../../../src/utils/localDate';
 import { apiErrorMessage } from '../../../../src/utils/errors';
+import { formatCalendarWeekday, formatClock } from '@utils/dateFormat';
 
 export default function BookingScreen() {
   const { t } = useTranslation();
@@ -181,9 +182,7 @@ export default function BookingScreen() {
             {dates.map((date, index) => {
               const isSelected = toLocalDateString(selectedDate) === toLocalDateString(date);
               const isToday = index === 0;
-              const dayName = isToday
-                ? 'Today'
-                : date.toLocaleDateString('en-US', { weekday: 'short' });
+              const dayName = isToday ? 'Today' : formatCalendarWeekday(date);
               const dayNumber = date.getDate();
 
               return (
@@ -242,7 +241,7 @@ export default function BookingScreen() {
                       selectedSlot === slot.id && styles.slotTextActive,
                     ]}
                   >
-                    {slot.time}
+                    {formatClock(slot.time)}
                   </Text>
                 </TouchableOpacity>
               ))}

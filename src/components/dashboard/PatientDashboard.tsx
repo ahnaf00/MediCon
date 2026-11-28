@@ -19,6 +19,7 @@ import { AppointmentCard } from '../cards/AppointmentCard';
 import { MedicationCard } from '../cards/MedicationCard';
 import { SymptomSearchBar } from '../forms/SymptomSearchBar';
 import { ApiAppointment, useRecentConsultation } from '../../services/api/consultationsService';
+import { formatShortDate } from '@utils/dateFormat';
 // 2. TYPES
 /* No external props — this is a self-contained dashboard. */
 
@@ -198,9 +199,7 @@ const RecentConsultationLink = ({
   onPress: () => void;
 }): React.JSX.Element => {
   const { t } = useTranslation();
-  const date = appointment.datetime
-    ? new Date(appointment.datetime).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
-    : '';
+  const date = formatShortDate(appointment.datetime);
   const label = t('consultation_chat.ask_ai', 'Ask AI about this consultation');
 
   return (

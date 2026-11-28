@@ -26,6 +26,7 @@ import {
 } from '../../../../src/services/api/consultationsService';
 import { ConsultationPanel } from '../../../../src/components/medical/ConsultationPanel';
 import { useOpenChat } from '../../../../src/services/api/directChatService';
+import { formatDate } from '@utils/dateFormat';
 
 /**
  * Which of this doctor's appointments with the patient the screen is about:
@@ -314,11 +315,7 @@ export default function DoctorConsultationScreen(): React.JSX.Element {
                       {p.diagnosisSummary || 'Prescription'}
                     </Text>
                     <Text style={styles.medDosage}>
-                      {new Date(p.issuedAt).toLocaleDateString('en-US', {
-                        month: 'short',
-                        day: 'numeric',
-                        year: 'numeric',
-                      })}
+                      {formatDate(p.issuedAt)}
                       {' · '}
                       {p.medicines.length} {p.medicines.length === 1 ? 'medicine' : 'medicines'}
                     </Text>

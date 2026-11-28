@@ -18,6 +18,7 @@ import {
   describeAudit,
   useAuditLog,
 } from '../../../src/services/api/adminService';
+import { formatDateTime } from '@utils/dateFormat';
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>['name'];
 
@@ -28,14 +29,7 @@ const ICON: Record<string, { name: IconName; color: string }> = {
   'user.reactivated': { name: 'account-check-outline', color: Colors.success },
 };
 
-const when = (iso: string) =>
-  new Date(iso).toLocaleString([], {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-  });
+const when = (iso: string) => formatDateTime(iso);
 
 /**
  * Every admin action, newest first (audit L2b). `?target_id=` narrows it to one

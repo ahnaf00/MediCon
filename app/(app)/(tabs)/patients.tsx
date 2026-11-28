@@ -14,6 +14,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { patientsService, ApiPatient } from '../../../src/services/api/patientsService';
 import { useDoctorPresence } from '../../../src/services/api/presenceService';
+import { formatWeekdayDate } from '@utils/dateFormat';
 
 // Calculate age from date of birth
 const calculateAge = (dob: string | null | undefined): string => {
@@ -62,11 +63,7 @@ export default function PatientsScreen(): React.JSX.Element {
   const totalNew = 0;
   const totalFollowUp = activePatients.length;
 
-  const currentDate = new Date().toLocaleDateString('en-US', {
-    weekday: 'long',
-    month: 'short',
-    day: 'numeric',
-  });
+  const currentDate = formatWeekdayDate(new Date(), 'long');
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>

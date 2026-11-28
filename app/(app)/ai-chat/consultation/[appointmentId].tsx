@@ -29,12 +29,10 @@ import {
 import { useConsultation } from '../../../../src/services/api/consultationsService';
 import type { RedFlag } from '../../../../src/services/ai/redFlag';
 import { EmergencyCard } from '../../../../src/components/medical/EmergencyCard';
+import { formatDate as formatClinicDate } from '@utils/dateFormat';
 
 // 2. HELPERS
-const formatDate = (iso: string | null | undefined): string =>
-  iso
-    ? new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
-    : '';
+const formatDate = (iso: string | null | undefined): string => formatClinicDate(iso);
 
 let localIdCounter = 0;
 const makeMessage = (text: string, sender: ChatMessage['sender']): ChatMessage => ({

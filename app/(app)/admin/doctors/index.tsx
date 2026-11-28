@@ -17,6 +17,7 @@ import {
   DoctorReviewStatus,
   useAdminDoctors,
 } from '../../../../src/services/api/adminService';
+import { formatDate } from '@utils/dateFormat';
 
 const TABS: { key: DoctorReviewStatus; label: string }[] = [
   { key: 'pending', label: 'Waiting' },
@@ -24,10 +25,7 @@ const TABS: { key: DoctorReviewStatus; label: string }[] = [
   { key: 'rejected', label: 'Rejected' },
 ];
 
-const shortDate = (iso: string | null) =>
-  iso
-    ? new Date(iso).toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' })
-    : '';
+const shortDate = (iso: string | null) => formatDate(iso);
 
 /** Doctor registrations for an admin to review (audit L2), opened from the Doctors tab. */
 export default function AdminDoctorsScreen() {

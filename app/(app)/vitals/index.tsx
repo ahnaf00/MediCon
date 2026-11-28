@@ -25,6 +25,7 @@ import { vitalsService, StoreVitalPayload } from '../../../src/services/api/vita
 import { ApiVital } from '../../../src/types/medical.types';
 import { apiErrorMessage, createAppError, AppError } from '../../../src/utils/errors';
 import { ErrorState } from '../../../src/components/ui/ErrorState';
+import { formatDate, formatTime, formatWeekdayDate } from '@utils/dateFormat';
 
 // 2. TYPES
 
@@ -244,13 +245,9 @@ interface HistoryRowProps {
 }
 
 const HistoryRow = ({ vital }: HistoryRowProps): React.JSX.Element => {
-  const date = new Date(vital.loggedAt || vital.createdAt);
-  const dateStr = date.toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  });
-  const timeStr = date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+  const at = vital.loggedAt || vital.createdAt;
+  const dateStr = formatDate(at);
+  const timeStr = formatTime(at);
 
   const metrics: { label: string; value: string | null }[] = [
     { label: 'BP', value: vital.bloodPressure },
@@ -589,7 +586,7 @@ export default function VitalsScreen(): React.JSX.Element {
         <Text style={styles.sectionTitle}>Latest Readings</Text>
         {latestVital ? (
           <Text style={styles.sectionSubtitle}>
-            {`Recorded ${new Date(latestVital.loggedAt || latestVital.createdAt).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}`}
+            {`Recorded ${formatWeekdayDate(latestVital.loggedAt || latestVital.createdAt)}`}
           </Text>
         ) : (
           <Text style={styles.sectionSubtitle}>No readings yet — tap Log to add your first</Text>

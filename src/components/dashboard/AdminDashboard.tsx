@@ -15,6 +15,7 @@ import { BorderRadius, Colors, FontFamily, FontSize, Shadows, Spacing } from '@t
 import { NotificationBell } from '../ui/NotificationBell';
 import { VisitsChart } from '../admin/VisitsChart';
 import { AdminOverview, useAdminOverview } from '../../services/api/adminService';
+import { formatTime } from '@utils/dateFormat';
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>['name'];
 
@@ -227,12 +228,7 @@ export const AdminDashboard = (): React.JSX.Element => {
             </View>
 
             <Text style={styles.updated}>
-              Updated{' '}
-              {new Date(data.generatedAt).toLocaleTimeString([], {
-                hour: 'numeric',
-                minute: '2-digit',
-              })}
-              . Pull down to refresh.
+              Updated {formatTime(data.generatedAt)}. Pull down to refresh.
             </Text>
           </>
         )}

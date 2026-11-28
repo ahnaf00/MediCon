@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { SystemNotification } from '../../types/medical.types';
 import { Colors, Spacing, FontFamily, FontSize } from '@theme';
+import { formatTime } from '@utils/dateFormat';
 
 interface NotificationCardProps {
   notification: SystemNotification;
@@ -55,11 +56,7 @@ export const NotificationCard = ({ notification, onPress }: NotificationCardProp
     }
   };
 
-  const formattedTime = new Intl.DateTimeFormat('en-US', {
-    hour: 'numeric',
-    minute: 'numeric',
-    hour12: true,
-  }).format(new Date(notification.createdAt));
+  const formattedTime = formatTime(notification.createdAt);
 
   return (
     <TouchableOpacity

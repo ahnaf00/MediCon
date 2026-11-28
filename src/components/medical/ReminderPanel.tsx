@@ -11,18 +11,14 @@ import {
   useReminderStore,
 } from '../../store/reminderStore';
 import { reportReminderResult } from '../../services/notifications/reminderMessages';
-import { fromLocalDateString, toLocalDateString } from '../../utils/localDate';
+import { toLocalDateString } from '../../utils/localDate';
+import { formatCalendarShortDate, formatClock } from '@utils/dateFormat';
 
 const PERIOD_LABEL = { morning: 'Morning', noon: 'Noon', night: 'Night' } as const;
 
-const format12Hour = (time: string): string => {
-  const [h, m] = time.split(':');
-  const hour = parseInt(h, 10);
-  return `${hour % 12 || 12}:${m} ${hour >= 12 ? 'PM' : 'AM'}`;
-};
+const format12Hour = (time: string): string => formatClock(time);
 
-const formatDay = (ymd: string): string =>
-  fromLocalDateString(ymd)?.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) ?? ymd;
+const formatDay = (ymd: string): string => formatCalendarShortDate(ymd, ymd);
 
 /** Turns this prescription's daily medicine reminders on or off (patient only). */
 export const ReminderPanel = ({

@@ -20,6 +20,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { axiosClient } from './axiosClient';
 import { getAllPages } from './pagination';
+import { clinicDay, formatDate, formatTime, formatWeekdayDate } from '@utils/dateFormat';
 
 export type DoctorReviewStatus = 'pending' | 'verified' | 'rejected';
 
@@ -247,7 +248,7 @@ export const timeAgo = (iso: string | null | undefined, now: Date = new Date()):
   if (hours < 24) return `${hours} h ago`;
   const days = Math.round(hours / 24);
   if (days < 7) return days === 1 ? 'yesterday' : `${days} days ago`;
-  return then.toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' });
+  return formatDate(then);
 };
 
 /** Words for an audit-log row, e.g. "Suspended Rahat Ahmed". */
@@ -336,44 +337,15 @@ export const useAdminVisit = (id: string | undefined) =>
     enabled: !!id,
   });
 
-// Bangladesh has no daylight saving, so Dhaka time is always UTC+6.
-const DHAKA_OFFSET_MS = 6 * 60 * 60 * 1000;
-const DAY_MS = 24 * 60 * 60 * 1000;
-
 /** The Dhaka calendar day `offsetDays` from now, as YYYY-MM-DD. */
-export const dhakaDay = (offsetDays = 0, now: Date = new Date()): string => {
-  const d = new Date(now.getTime() + DHAKA_OFFSET_MS + offsetDays * DAY_MS);
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
-};
+export const dhakaDay = (offsetDays = 0, now: Date = new Date()): string =>
+  clinicDay(now, offsetDays);
 
 /** A visit's clock time in Dhaka, e.g. "9:30 AM", on any phone timezone. */
-export const dhakaTime = (iso: string): string => {
-  const d = new Date(new Date(iso).getTime() + DHAKA_OFFSET_MS);
-  const h = d.getUTCHours();
-  return `${h % 12 === 0 ? 12 : h % 12}:${String(d.getUTCMinutes()).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
-};
+export const dhakaTime = (iso: string): string => formatTime(iso);
 
-/** A visit's Dhaka date, e.g. "Sun 25 Oct". */
-export const dhakaDateLabel = (iso: string): string => {
-  const d = new Date(new Date(iso).getTime() + DHAKA_OFFSET_MS);
-  const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  const months = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-  ];
-  return `${days[d.getUTCDay()]} ${d.getUTCDate()} ${months[d.getUTCMonth()]}`;
-};
+/** A visit's Dhaka date, e.g. "Sun, 25 Oct". */
+export const dhakaDateLabel = (iso: string): string => formatWeekdayDate(iso);
 
 export const VISIT_STATUS_LABEL: Record<VisitStatus, string> = {
   scheduled: 'Booked',

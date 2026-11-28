@@ -21,6 +21,7 @@ import {
 } from '../../../../src/services/api/prescriptionUploadsService';
 import { fromLocalDateString } from '../../../../src/utils/localDate';
 import { apiErrorMessage } from '../../../../src/utils/errors';
+import { formatCalendarDate } from '@utils/dateFormat';
 
 /** One uploaded paper prescription: its original pages, details and a delete action. */
 export default function PrescriptionUploadScreen(): React.JSX.Element {
@@ -94,8 +95,7 @@ export default function PrescriptionUploadScreen(): React.JSX.Element {
   }
 
   const issued = upload.issuedOn ? fromLocalDateString(upload.issuedOn) : null;
-  const formatDate = (date: Date) =>
-    date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  const formatDate = (date: Date) => formatCalendarDate(date);
 
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>

@@ -3,6 +3,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import { Colors, Spacing, FontFamily, FontSize, BorderRadius } from '../../theme';
 import { ChatMessage } from '../../store/chatStore';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { formatTime } from '@utils/dateFormat';
 
 interface ChatBubbleProps {
   message: ChatMessage;
@@ -30,12 +31,7 @@ export function ChatBubble({ message, isTyping = false }: ChatBubbleProps) {
           {isTyping && <Text style={styles.typingIndicator}> ▋</Text>}
         </Text>
       </View>
-      <Text style={styles.timestamp}>
-        {new Date(message.timestamp).toLocaleTimeString([], {
-          hour: '2-digit',
-          minute: '2-digit',
-        })}
-      </Text>
+      <Text style={styles.timestamp}>{formatTime(message.timestamp)}</Text>
     </View>
   );
 }

@@ -28,6 +28,7 @@ import {
 import { MAX_REPORT_PAGES } from '../../../src/store/reportDraftStore';
 import { toLocalDateString } from '../../../src/utils/localDate';
 import { apiErrorMessage } from '../../../src/utils/errors';
+import { formatCalendarDate } from '@utils/dateFormat';
 
 /**
  * Upload a paper prescription (task 1.7): photograph or pick its pages, add
@@ -190,13 +191,7 @@ export default function UploadPrescriptionScreen(): React.JSX.Element {
               color={Colors.textSecondary}
             />
             <Text style={[styles.dateText, !issuedOn && styles.datePlaceholder]}>
-              {issuedOn
-                ? issuedOn.toLocaleDateString('en-GB', {
-                    day: 'numeric',
-                    month: 'short',
-                    year: 'numeric',
-                  })
-                : 'Date on the prescription'}
+              {issuedOn ? formatCalendarDate(issuedOn) : 'Date on the prescription'}
             </Text>
             {issuedOn && (
               <TouchableOpacity

@@ -20,6 +20,7 @@ import {
   useApproveDoctor,
   useRejectDoctor,
 } from '../../../../src/services/api/adminService';
+import { formatDateTime } from '@utils/dateFormat';
 
 const STATUS_LABEL = { pending: 'Waiting for review', verified: 'Approved', rejected: 'Rejected' };
 
@@ -133,12 +134,12 @@ export default function AdminDoctorReviewScreen() {
               <Row label="Email" value={doctor.email} />
               <Row
                 label="Registered"
-                value={doctor.registeredAt ? new Date(doctor.registeredAt).toLocaleString() : null}
+                value={doctor.registeredAt ? formatDateTime(doctor.registeredAt) : null}
               />
               {doctor.reviewedAt && (
                 <Row
                   label="Reviewed"
-                  value={`${new Date(doctor.reviewedAt).toLocaleString()}${doctor.reviewedBy ? ` by ${doctor.reviewedBy}` : ''}`}
+                  value={`${formatDateTime(doctor.reviewedAt)}${doctor.reviewedBy ? ` by ${doctor.reviewedBy}` : ''}`}
                 />
               )}
               {doctor.rejectionReason && <Row label="Reason" value={doctor.rejectionReason} />}

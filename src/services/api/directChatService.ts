@@ -11,6 +11,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { axiosClient } from './axiosClient';
 import { getAllPages } from './pagination';
+import { formatShortDate, formatTime, isSameClinicDay } from '@utils/dateFormat';
 
 export interface ChatPerson {
   id: string;
@@ -69,11 +70,7 @@ export const iAmPatient = (chat: DirectChat, myUserId: string | null): boolean =
 
 /** Short time for today's messages, otherwise the date. */
 export const chatTime = (iso: string): string => {
-  const d = new Date(iso);
-  const now = new Date();
-  return d.toDateString() === now.toDateString()
-    ? d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
-    : d.toLocaleDateString([], { day: 'numeric', month: 'short' });
+  return isSameClinicDay(iso, new Date()) ? formatTime(iso) : formatShortDate(iso);
 };
 
 export const directChatService = {

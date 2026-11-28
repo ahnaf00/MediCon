@@ -10,6 +10,7 @@ import { Avatar } from '../ui/Avatar';
 import { useTranslation } from 'react-i18next';
 import { DoctorPhoto } from '../ui/DoctorPhoto';
 import { patientMayChange } from '../../utils/appointmentRules';
+import { formatDate } from '@utils/dateFormat';
 
 export interface DoctorCardProps {
   doctor: DashboardDoctor | Doctor | ConsultationHistoryItem | null;
@@ -91,11 +92,7 @@ export const DoctorCard = ({
     const canChange = item?.status === 'scheduled' && patientMayChange(item.startsAt);
     const historyDate =
       isHistory && (doctor as ConsultationHistoryItem).date
-        ? new Date((doctor as ConsultationHistoryItem).date).toLocaleDateString('en-US', {
-            month: 'long',
-            day: '2-digit',
-            year: 'numeric',
-          })
+        ? formatDate((doctor as ConsultationHistoryItem).date)
         : '';
 
     return (

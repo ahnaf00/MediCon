@@ -8,6 +8,7 @@ import { Button } from '../ui/Button';
 import type { Prescription } from '../../types/medical.types';
 import { useVoidPrescription } from '../../services/api/prescriptionsService';
 import { apiErrorMessage } from '../../utils/errors';
+import { formatDate } from '@utils/dateFormat';
 
 interface Props {
   prescription: Prescription;
@@ -16,8 +17,7 @@ interface Props {
   onUpdated: (prescription: Prescription) => void;
 }
 
-const formatDay = (iso: string) =>
-  new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const formatDay = (iso: string) => formatDate(iso);
 
 /**
  * Cancelled / replaced / allergy-confirmed notices on a prescription, and the

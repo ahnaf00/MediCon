@@ -10,6 +10,7 @@ import { getMealTiming } from '../utils/prescriptionFormatters';
 import { toLocalDateString } from '../utils/localDate';
 import { courseLastDay } from '../utils/courseDates';
 import type { Prescription, PrescriptionMedicine } from '../types/medical.types';
+import { formatClock } from '@utils/dateFormat';
 
 // 2. TYPES
 export interface DashboardAppointment {
@@ -99,13 +100,7 @@ const mapMed = (m: PrescriptionMedicine): DashboardMedicationItem => {
   };
 };
 
-const format12Hour = (timeStr: string) => {
-  const [hStr, mStr] = timeStr.split(':');
-  let hour = parseInt(hStr, 10);
-  const ampm = hour >= 12 ? 'PM' : 'AM';
-  hour = hour % 12 || 12;
-  return `${hour.toString().padStart(2, '0')}:${mStr} ${ampm}`;
-};
+const format12Hour = (timeStr: string) => formatClock(timeStr);
 
 /**
  * The next dose period across all active prescriptions. Expired or cancelled

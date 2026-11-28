@@ -7,7 +7,7 @@ import type { PrescriptionDocumentData } from '../../../services/api/prescriptio
 const doc: PrescriptionDocumentData = {
   id: 7,
   issuedAt: '2026-09-02T20:00:00+00:00',
-  issuedDate: 'Sep 3, 2026',
+  issuedDate: '3 Sep 2026',
   diagnosisSummary: 'Viral fever',
   doctor: {
     name: 'Dr. Ahmed Hasan',
@@ -37,13 +37,13 @@ describe('PrescriptionDocument', () => {
     await render(<PrescriptionDocument doc={doc} />);
 
     expect(screen.getByText('BMDC Reg. No - A-28451')).toBeTruthy();
-    expect(screen.getByText('Date: Sep 3, 2026')).toBeTruthy();
+    expect(screen.getByText('Date: 3 Sep 2026')).toBeTruthy();
     expect(screen.getByText('35y 4m 12d')).toBeTruthy();
     expect(screen.getByText('58.5 kg')).toBeTruthy();
     expect(screen.getByText('Female')).toBeTruthy();
     expect(screen.getByText('1+0+1  ·  7 days  ·  After Meals')).toBeTruthy();
     // Follow-up is a calendar date: it must not shift a day through UTC.
-    expect(screen.getByText(/Sep 17, 2026/)).toBeTruthy();
+    expect(screen.getByText(/17 Sep 2026/)).toBeTruthy();
   });
 
   it('shows a dash for missing fields instead of inventing them', async () => {

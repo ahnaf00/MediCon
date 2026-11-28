@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Colors, FontSize, Spacing } from '@theme';
+import { formatCalendarShortDate, formatCalendarWeekdayDate } from '@utils/dateFormat';
 
 const CHART_HEIGHT = 120;
 
-const dayLabel = (date: string, opts: Intl.DateTimeFormatOptions) =>
-  // A Dhaka calendar day from the API; noon UTC keeps it on the same day in any zone.
-  new Date(`${date}T12:00:00Z`).toLocaleDateString([], opts);
+// Days come from the API as Dhaka calendar days ("2026-11-28"), printed as that day.
 
 /**
  * A count per day for the admin screens (audit L2b): visits on the Overview,
@@ -37,16 +36,12 @@ export const VisitsChart = ({
         style={styles.readout}
         accessible
         accessibilityLabel={`${sum} ${word(sum)} in the last ${days.length} days. ${days
-          .map((d) => `${dayLabel(d.date, { day: 'numeric', month: 'short' })}: ${d.total}`)
+          .map((d) => `${formatCalendarShortDate(d.date)}: ${d.total}`)
           .join(', ')}.`}
       >
         <Text style={styles.readoutValue}>{current.total}</Text>
         <Text style={styles.readoutLabel}>
-          {`${word(current.total)} on ${dayLabel(current.date, {
-            weekday: 'short',
-            day: 'numeric',
-            month: 'short',
-          })}`}
+          {`${word(current.total)} on ${formatCalendarWeekdayDate(current.date)}`}
         </Text>
       </View>
 
@@ -59,7 +54,7 @@ export const VisitsChart = ({
             style={styles.hit}
             onPress={() => setSelected(i)}
             accessibilityRole="button"
-            accessibilityLabel={`${dayLabel(d.date, { day: 'numeric', month: 'short' })}: ${d.total} ${word(d.total)}`}
+            accessibilityLabel={`${formatCalendarShortDate(d.date)}: ${d.total} ${word(d.total)}`}
           >
             <View
               style={[
@@ -77,9 +72,7 @@ export const VisitsChart = ({
       <View style={styles.baseline} />
 
       <View style={styles.axis}>
-        <Text style={styles.axisText}>
-          {dayLabel(days[0].date, { day: 'numeric', month: 'short' })}
-        </Text>
+        <Text style={styles.axisText}>{formatCalendarShortDate(days[0].date)}</Text>
         <Text style={styles.axisText}>Today</Text>
       </View>
     </View>

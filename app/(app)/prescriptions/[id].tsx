@@ -35,6 +35,7 @@ import { PrescriptionStatusPanel } from '../../../src/components/medical/Prescri
 import { useAuthStore } from '../../../src/store/authStore';
 import { Prescription, PrescriptionMedicine } from '../../../src/types/medical.types';
 import { routeLabel, getMedicineDescription } from '../../../src/utils/prescriptionFormatters';
+import { formatDateTime, formatShortDate } from '@utils/dateFormat';
 
 // LayoutAnimation is enabled by default in the New Architecture
 
@@ -65,11 +66,9 @@ const MedicineDetailCard = ({ med, issuedAt, review }: MedicineDetailCardProps) 
     med.instructions ?? undefined,
   );
 
-  const startDate = new Date(issuedAt);
-  const endDate = new Date(issuedAt);
-  endDate.setDate(endDate.getDate() + med.durationDays - 1);
-  const formatOpt: Intl.DateTimeFormatOptions = { month: 'short', day: 'numeric' };
-  const durationText = `${med.durationDays} days (${startDate.toLocaleDateString('en-US', formatOpt)} - ${endDate.toLocaleDateString('en-US', formatOpt)})`;
+  const startMs = new Date(issuedAt).getTime();
+  const endMs = startMs + (med.durationDays - 1) * 24 * 60 * 60 * 1000;
+  const durationText = `${med.durationDays} days (${formatShortDate(startMs)} - ${formatShortDate(endMs)})`;
 
   return (
     <View style={styles.medicineCard}>
@@ -277,18 +276,7 @@ export default function PrescriptionDetailsScreen() {
     ? (prescription.doctorName ?? prescription.doctorId ?? 'Doctor')
     : `Uploaded prescription`;
 
-  const issueDate = new Date(prescription.issuedAt);
-  const formattedDate =
-    issueDate.toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
-    }) +
-    ' • ' +
-    issueDate.toLocaleTimeString('en-US', {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
+  const formattedDate = formatDateTime(prescription.issuedAt);
 
   return (
     <View style={styles.container}>

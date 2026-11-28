@@ -12,6 +12,7 @@ import { axiosClient } from './axiosClient';
 import { Config } from '../../constants/config';
 import { useAuthStore } from '../../store/authStore';
 import { DownloadError } from '../files/downloadService';
+import { formatDate } from '@utils/dateFormat';
 
 export interface SignedIn {
   token: string;
@@ -69,6 +70,4 @@ export const accountService = {
 
 /** A date like "24 Nov 2026" for the restore deadline. */
 export const formatPurgeDate = (iso: string | null | undefined): string =>
-  iso
-    ? new Date(iso).toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' })
-    : 'in 30 days';
+  formatDate(iso, 'in 30 days');
