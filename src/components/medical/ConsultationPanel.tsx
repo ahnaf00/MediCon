@@ -124,12 +124,35 @@ export const ConsultationPanel = ({ appointment }: ConsultationPanelProps): Reac
 
   const applyDraft = (draft: TranscriptDraftSummary) => {
     const fill = () => {
-      setChiefComplaint(fromDraft(draft.chiefComplaint));
-      setFindings(fromDraft(draft.findings));
-      setAdvice(fromDraft(draft.advice));
-      setRedFlags(draft.redFlags.slice(0, MAX_RED_FLAGS));
+      const fields = [
+        [t('transcript.field_chief', 'Chief complaint'), fromDraft(draft.chiefComplaint)],
+        [t('transcript.field_findings', 'Findings'), fromDraft(draft.findings)],
+        [t('transcript.field_advice', 'Advice'), fromDraft(draft.advice)],
+      ] as const;
+      const flags = draft.redFlags.slice(0, MAX_RED_FLAGS);
+      setChiefComplaint(fields[0][1]);
+      setFindings(fields[1][1]);
+      setAdvice(fields[2][1]);
+      setRedFlags(flags);
       setRedFlagDraft('');
       setUsedDraft(true);
+
+      // The form sits below the button, often off screen: say what changed.
+      const filled = fields.filter(([, v]) => v !== '').map(([name]) => name);
+      if (flags.length > 0) filled.push(t('transcript.field_red_flags', 'Red flags'));
+      const blank = fields.filter(([, v]) => v === '').map(([name]) => name);
+      const lines = [
+        filled.length > 0
+          ? `${t('transcript.draft_filled', 'Filled in:')} ${filled.join(', ')}`
+          : t('transcript.draft_nothing', 'The AI draft had nothing to fill in.'),
+        ...(blank.length > 0
+          ? [
+              `${t('transcript.draft_blank', 'Left blank (not covered in the call):')} ${blank.join(', ')}`,
+            ]
+          : []),
+        t('transcript.draft_review', 'Scroll down to review the form, then tap Save.'),
+      ];
+      Alert.alert(t('transcript.draft_added_title', 'AI draft added'), lines.join('\n\n'));
     };
 
     const hasInput =

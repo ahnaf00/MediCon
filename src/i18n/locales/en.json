@@ -621,7 +621,16 @@
     "replace_body": "The AI draft will replace what is in the form now.",
     "replace": "Replace",
     "draft_banner": "AI-generated draft from the call transcript — review and edit before saving. Fields the call did not cover are left blank.",
-    "based_on": "This summary was started from the call transcript."
+    "based_on": "This summary was started from the call transcript.",
+    "draft_added_title": "AI draft added",
+    "draft_filled": "Filled in:",
+    "draft_nothing": "The AI draft had nothing to fill in.",
+    "draft_blank": "Left blank (not covered in the call):",
+    "draft_review": "Scroll down to review the form, then tap Save.",
+    "field_chief": "Chief complaint",
+    "field_findings": "Findings",
+    "field_advice": "Advice",
+    "field_red_flags": "Red flags"
   },
   "consultation_chat": {
     "your_doctor": "Your doctor",

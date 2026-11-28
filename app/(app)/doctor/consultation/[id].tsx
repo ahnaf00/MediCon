@@ -25,6 +25,7 @@ import {
   useAppointments,
 } from '../../../../src/services/api/consultationsService';
 import { ConsultationPanel } from '../../../../src/components/medical/ConsultationPanel';
+import { pickPrescriptionVisit } from '@utils/prescriptionVisit';
 import { useOpenChat } from '../../../../src/services/api/directChatService';
 import { formatDate } from '@utils/dateFormat';
 
@@ -179,6 +180,7 @@ export default function DoctorConsultationScreen(): React.JSX.Element {
   const visitPrescription = appointment
     ? patientPrescriptions.find((p) => String(p.appointmentId) === String(appointment.id))
     : undefined;
+  const prescriptionVisit = pickPrescriptionVisit(appointment, patientVisits.data, id);
 
   const bottomMargin = Math.max(insets.bottom, Spacing.base);
 
@@ -342,7 +344,7 @@ export default function DoctorConsultationScreen(): React.JSX.Element {
                 ? `/(app)/prescriptions/${visitPrescription.id}`
                 : // The visit links the prescription to this consultation (and its AI chat).
                   `/(app)/doctor/prescription/write?patientId=${id}&patientName=${encodeURIComponent(patientName)}` +
-                    (appointment ? `&appointmentId=${appointment.id}` : ''),
+                    (prescriptionVisit ? `&appointmentId=${prescriptionVisit.id}` : ''),
             )
           }
           accessibilityLabel={
