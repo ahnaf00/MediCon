@@ -42,7 +42,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     favicon: './assets/favicon.png',
   },
   updates: {
-    url: 'https://u.expo.dev/fc59c36e-7707-4744-924a-aad648c925c8',
+    url: 'https://u.expo.dev/dad39eb1-2b7e-4c3f-8da3-0bd3ede0e106',
     enabled: !IS_DEV,
     checkAutomatically: IS_DEV ? 'NEVER' : 'ON_LOAD',
   },
@@ -101,7 +101,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     // Resolved per build profile from eas.json; read at runtime via src/constants/config.ts.
     apiUrl: process.env.EXPO_PUBLIC_API_URL,
     eas: {
-      projectId: 'fc59c36e-7707-4744-924a-aad648c925c8',
+      projectId: 'dad39eb1-2b7e-4c3f-8da3-0bd3ede0e106',
     },
   },
 });
