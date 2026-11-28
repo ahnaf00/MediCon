@@ -18,7 +18,7 @@
       },
       "distribution": "internal",
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://api.medicon.example.com/api/v1"
+        "EXPO_PUBLIC_API_URL": "https://api.16-178-163-103.sslip.io/api/v1"
       }
     },
     "production": {
