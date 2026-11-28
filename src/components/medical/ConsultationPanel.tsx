@@ -24,6 +24,7 @@ import type { TranscriptDraftSummary } from '../../services/api/callsService';
 import { TranscriptCard } from './TranscriptCard';
 import { startOpensAt, startWindow } from '../../utils/appointmentRules';
 import { formatDate, formatTime, formatWeekdayDate } from '@utils/dateFormat';
+import { fromDraft } from '@utils/consultationDraft';
 
 // 2. TYPES
 export interface ConsultationPanelProps {
@@ -32,11 +33,6 @@ export interface ConsultationPanelProps {
 }
 
 const MAX_RED_FLAGS = 10;
-
-/** What the AI draft writes for a field the call did not cover (TranscriptSummaryService). */
-const NOT_DISCUSSED = 'Not discussed';
-const fromDraft = (value: string | null): string =>
-  value && value.trim() !== NOT_DISCUSSED ? value.trim() : '';
 
 const formatWhen = (iso: string | null): string =>
   iso ? `${formatWeekdayDate(iso)}, ${formatTime(iso)}` : '';

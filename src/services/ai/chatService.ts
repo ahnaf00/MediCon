@@ -22,6 +22,8 @@ export interface AiChatSession {
   title: string;
   latestMessage: AiChatMessage | null;
   createdAt: string;
+  /** Set for a chat about one consultation; it continues on the consultation screen. */
+  appointmentId?: number | null;
 }
 
 export interface SendMessageResponse {

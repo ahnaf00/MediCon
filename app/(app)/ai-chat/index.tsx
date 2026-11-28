@@ -62,6 +62,12 @@ export default function AiChatSessionsScreen() {
   };
 
   const handleSessionPress = (session: AiChatSession) => {
+    // A consultation chat is answered from the doctor's latest summary, which only
+    // the consultation screen sends; the general chat screen would be refused.
+    if (session.appointmentId) {
+      router.push(`/(app)/ai-chat/consultation/${session.appointmentId}`);
+      return;
+    }
     router.push({
       pathname: '/(app)/ai-chat/[sessionId]',
       params: { sessionId: String(session.id), title: session.title },
